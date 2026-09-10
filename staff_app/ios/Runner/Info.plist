@@ -70,6 +70,8 @@
 	<string>Hotel Service uses the camera to attach photos to maintenance tickets.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Hotel Service accesses the photo library to attach photos to maintenance tickets.</string>
+	<key>NFCReaderUsageDescription</key>
+	<string>Hotel Service uses NFC to write room check-in tags for guests.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

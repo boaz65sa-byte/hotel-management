@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { LogoPicker } from '@/components/logo-picker'
 
-type EnabledFeatures = { amenities_ordering: boolean; guided_menu: boolean }
+type EnabledFeatures = { amenities_ordering: boolean; guided_menu: boolean; nfc_checkin: boolean }
 
 type Hotel = { id?: string; name: string; subscription_plan: string
                default_sla_hours: number; default_language: string
@@ -14,7 +14,7 @@ type Hotel = { id?: string; name: string; subscription_plan: string
                enabled_features?: EnabledFeatures | null
                guest_feedback_enabled?: boolean }
 
-const DEFAULT_FEATURES: EnabledFeatures = { amenities_ordering: false, guided_menu: false }
+const DEFAULT_FEATURES: EnabledFeatures = { amenities_ordering: false, guided_menu: false, nfc_checkin: false }
 
 export function HotelForm({
   hotel,
@@ -164,6 +164,7 @@ export function HotelForm({
             {([
               ['amenities_ordering', 'הזמנת שירותים נוספים (מסעדה / ספא / רום סרוויס)'],
               ['guided_menu',        'תפריט מונחה לאורח (מסך פתיחה עם קטגוריות)'],
+              ['nfc_checkin',        'כרטיסי NFC לחדר (כלי כתיבת תג לצוות, במקום/בנוסף ל-QR)'],
             ] as const).map(([key, label]) => (
               <label key={key} className="flex items-center gap-3 cursor-pointer select-none">
                 <button

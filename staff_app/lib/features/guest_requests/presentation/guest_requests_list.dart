@@ -6,7 +6,9 @@ import 'package:hotel_app/features/guest_requests/domain/guest_request_model.dar
 import 'package:hotel_app/features/guest_requests/presentation/guest_request_card.dart';
 import 'package:hotel_app/features/guest_requests/presentation/hotel_qr_screen.dart';
 import 'package:hotel_app/features/guest_requests/presentation/new_guest_request_screen.dart';
+import 'package:hotel_app/features/guest_requests/presentation/nfc_write_screen.dart';
 import 'package:hotel_app/features/guest_requests/providers/guest_request_providers.dart';
+import 'package:hotel_app/features/guest_requests/providers/hotel_features_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:hotel_app/features/guest_requests/data/guest_export_service.dart';
 
@@ -120,6 +122,20 @@ class _GuestRequestsListScreenState
                         hotelId: hotelId,
                         hotelName: 'המלון',
                       ),
+                    ),
+                  ),
+                );
+              }),
+              Builder(builder: (context) {
+                final hotelId = ref.read(currentUserProvider)?.appMetadata['hotel_id'] as String?;
+                final nfcEnabled = ref.watch(nfcCheckinEnabledProvider).valueOrNull ?? false;
+                if (hotelId == null || !nfcEnabled) return const SizedBox.shrink();
+                return IconButton(
+                  icon: const Icon(Icons.nfc, color: Color(0xFFC9A84C)),
+                  tooltip: 'כתיבת תג NFC',
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => NfcWriteScreen(hotelId: hotelId),
                     ),
                   ),
                 );
