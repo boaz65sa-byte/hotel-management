@@ -145,6 +145,17 @@ export function Sidebar({ viewer }: { viewer: SidebarViewer }) {
           )
         })}
       </nav>
+      <div className="flex flex-col items-center px-3 pt-4 pb-2 border-t border-gray-800">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/bs-simple-logo.svg"
+          alt="BS-SIMPLE · פתרונות יצירתיים · בועז סעדה"
+          className="w-36 max-w-full h-auto"
+        />
+        <div className="text-[10px] tracking-[0.2em] uppercase text-gray-500 mt-1">
+          by BS-SIMPLE
+        </div>
+      </div>
       <div className="flex items-center gap-2 px-3 py-2 mb-2">
         <span className="text-gray-400 text-xs">{t.language}:</span>
         <button
